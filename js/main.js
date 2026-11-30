@@ -56,7 +56,7 @@ function initVerticalSlices() {
       thumbs.forEach((thumb, i) => {
         const isActive = (i === currentIndex);
         thumb.classList.toggle('active', isActive);
-        if (isActive && typeof thumb.scrollIntoView === 'function') {
+        if (isActive && currentIndex > 0 && typeof thumb.scrollIntoView === 'function') {
           thumb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         }
       });
